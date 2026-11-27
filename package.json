@@ -1,0 +1,121 @@
+{
+  "name": "quartz-pinned-explorer",
+  "version": "0.1.0",
+  "description": "A Quartz v5 component plugin that replaces the left-hand Explorer with Pinned (publish/pinned) and Recent sections sorted by edit date.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/riberoc/quartz-pinned-explorer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/riberoc/quartz-pinned-explorer"
+  },
+  "bugs": {
+    "url": "https://github.com/riberoc/quartz-pinned-explorer/issues"
+  },
+  "keywords": [
+    "quartz",
+    "quartz-plugin",
+    "quartz-v5",
+    "quartz-component",
+    "obsidian",
+    "digital-garden",
+    "static-site-generator",
+    "explorer",
+    "pinned",
+    "recent",
+    "sidebar",
+    "preact"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier package.json README.md tsconfig.json tsup.config.ts src --check",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "preact": ">=10.0.0"
+  },
+  "dependencies": {
+    "@quartz-community/types": "^0.3.0"
+  },
+  "devDependencies": {
+    "@quartz-community/types": "^0.3.0",
+    "@types/node": "^24.0.0",
+    "preact": "^10.28.2",
+    "prettier": "^3.6.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0"
+  },
+  "quartz": {
+    "name": "pinned-explorer",
+    "displayName": "Pinned Explorer",
+    "category": "component",
+    "version": "0.1.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 50,
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "title": "Explorer",
+      "pinnedTag": "publish/pinned",
+      "pinnedTitle": "Pinned",
+      "recentTitle": "Recent"
+    },
+    "optionSchema": {
+      "title": {
+        "type": "string",
+        "description": "Heading displayed at the top of the explorer."
+      },
+      "pinnedTag": {
+        "type": "string",
+        "description": "Tag used to mark notes as pinned."
+      },
+      "pinnedTitle": {
+        "type": "string",
+        "description": "Section label shown above pinned notes."
+      },
+      "recentTitle": {
+        "type": "string",
+        "description": "Section label shown above recent notes."
+      }
+    },
+    "components": {
+      "PinnedExplorer": {
+        "displayName": "Pinned Explorer",
+        "defaultPosition": "left",
+        "defaultPriority": 50
+      }
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10.9.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
